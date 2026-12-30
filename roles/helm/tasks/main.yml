@@ -1,0 +1,22 @@
+---
+- name: Download Helm install script
+  get_url:
+    url: https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
+    dest: /tmp/get-helm.sh
+    mode: '0755'
+
+- name: Run Helm install script
+  command: /tmp/get-helm.sh
+  environment:
+    PATH: /usr/local/bin:/usr/bin:/bin
+  args:
+    creates: /usr/local/bin/helm
+
+- name: Verify Helm installed
+  command: /usr/local/bin/helm version --short
+  register: helm_version
+  changed_when: false
+
+- name: Display Helm version
+  debug:
+    msg: "{{ helm_version.stdout }}"
